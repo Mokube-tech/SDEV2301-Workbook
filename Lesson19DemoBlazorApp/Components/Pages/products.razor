@@ -1,0 +1,101 @@
+@page "/Products"
+@ProductLayout
+
+<PageTitle>Products</PageTitle>
+<h3>products</h3>
+
+<p>There are @_products.count products.</p>
+<p>Last refreshed; @DateTime.Now.ToLongTimeString()</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>SKU</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Active</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in _products)
+        {
+            <tr>
+                <td>@product.Sku</td>
+                <td>@product.Name</td>
+                <td>@product.Price.ToString("C")</td>
+                <td>@product.IsActive</td>
+            </tr>
+        }
+    </tbody>
+
+
+    @code {
+
+        private string NewProductName { get; set; } = string.Empty;
+        private void AddProduct()
+        {
+            if (string.IsNullOrWhiteSpace(NewProductName))
+            {
+                return
+            }
+        }
+
+    private List<product> _products =
+        [
+
+            new() { Id = 1, sku = "KEY-100", Name = "keyword" , Price = 49.99mm, IsActive =true}
+        new() { Id = 2, sku = "MOU-200", Name = "Mouse", Price = 24.99mm, IsActive =true}
+
+        ];
+
+
+
+    private void AddProduct()
+    {
+        var nextNumber = _products.Count + 1;
+
+        _products.Add(new Product
+        {
+            Id = nextNumber,
+            Sku = $"NEW-{nextNumber:000}",
+            Name = $"New Product {nextNumber}",
+            Price = 9.99m,
+            IsActive = true
+        });
+    }
+
+    private void AddProduct()
+    {
+        var nextNumber = _products.Count + 1;
+
+        _products.Add(new Product
+        {
+            Id = nextNumber,
+            Sku = $"NEW-{nextNumber:000}",
+            Name = $"New Product {nextNumber}",
+            Price = 9.99m,
+            IsActive = true
+        });
+
+        <button class="btn btn-primary" @onclick="AddProduct">
+            Add Sample Product
+        </button>
+
+        <div class="mb-3">
+            <label class="form-label" for="productName">New product name</label>
+            <input id="productName" class="form-control" @bind="NewProductName" />
+        </div>
+
+        <p>Preview: @NewProductName</p>
+    }
+
+    private class product
+    {
+        public int Id { get; set; }
+        public string sku { get; set; } = string.Empty;
+        public string Name { get; set; } = string.Empty
+        public decimal Price { get; set; }
+        public bool IsActive { get; set; }
+    }
+
+}
